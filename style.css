@@ -64,6 +64,14 @@ mark.todo { background: rgba(194, 154, 91, .3); color: inherit; padding: 0 .2em;
 .page-head.with-image { background: var(--ink); }
 .page-head.with-image::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to right, rgba(22,19,18,.93) 25%, rgba(22,19,18,.55)); }
 .page-head img.toned { filter: sepia(.85) saturate(.7) brightness(.8); object-position: 70% 20%; }
+/* O mne: fotka na výšku, preto len pravá časť; .54 = poloha hradu vo fotke, 1.5 = pomer strán */
+.page-head.cover { min-height: min(36rem, 72vh); display: flex; align-items: flex-end; }
+.page-head.cover .wrap { width: 100%; }
+.page-head.cover .lead { max-width: 30rem; }
+.page-head.cover img { --w: max(64vw, 44rem); inset: auto; right: 0; top: calc(50% - var(--w) * 1.5 * .54); width: var(--w); max-width: none; height: auto; -webkit-mask-image: linear-gradient(to right, transparent, #000 45%); mask-image: linear-gradient(to right, transparent, #000 45%); }
+.page-head.cover::after { background: linear-gradient(to right, rgba(22,19,18,.75) 25%, rgba(22,19,18,.12) 65%); }
+.place { position: absolute; right: 0; bottom: 0; margin: 0; padding: 4rem var(--pad) 1.4rem 7rem; display: flex; align-items: center; gap: .4rem; font: italic 400 1.35rem/1 var(--display); background: radial-gradient(farthest-side at 100% 100%, rgba(22,19,18,.88) 35%, transparent); }
+.place svg { color: var(--brass); }
 .lead { font-size: 1.3rem; max-width: 38rem; margin: 0; }
 .head-note { color: var(--brass); margin: 1.25rem 0 0; font-variant-numeric: tabular-nums; }
 
@@ -124,9 +132,14 @@ mark.todo { background: rgba(194, 154, 91, .3); color: inherit; padding: 0 .2em;
   .two-col .side { order: 2; }
   .register a { grid-template-columns: 1fr; padding-inline: .25rem; }
   .hero { min-height: 0; }
-  .hero img { top: 0; width: 100%; height: 17rem; object-fit: cover; object-position: 100% 90%; -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); }
+  .hero img { top: 0; width: 100%; height: 17rem; object-fit: cover; object-position: 100% max(90%, 7.5rem - 51.75vw); -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); }
   .hero::after { background: linear-gradient(rgba(22,19,18,.1), rgba(22,19,18,.25) 17rem, transparent 17rem); }
   .hero .wrap { padding-block: 16rem 2.5rem; }
+  .page-head.cover { min-height: 0; }
+  .page-head.cover img { top: 0; width: 100%; height: 17rem; object-fit: cover; object-position: 50% 54%; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
+  .page-head.cover::after { background: none; }
+  .page-head.cover .wrap { padding-block: 16rem 2.5rem; }
+  .place { top: 10rem; bottom: auto; height: 7rem; box-sizing: border-box; align-items: flex-end; padding-bottom: 2.6rem; font-size: 1.2rem; background: radial-gradient(farthest-side at 100% 65%, rgba(22,19,18,.8) 30%, transparent); }
 }
 
 /* kde ma nájdete */
